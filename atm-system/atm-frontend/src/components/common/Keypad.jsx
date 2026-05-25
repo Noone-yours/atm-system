@@ -8,6 +8,7 @@ const Keypad = ({ onNumber, onClear, onEnter, isLoginView }) => {
       {keys.map((val) => (
         <button
           key={val}
+          data-cy={`key-${val}`}
           onClick={() => {
             if (typeof val === 'number') onNumber(val);
             else if (val === 'CLEAR') onClear();

@@ -3,19 +3,19 @@ import { CreditCard } from 'lucide-react';
 
 const LoginView = ({ pin, message, onLogin }) => {
   return (
-    <div className="text-center space-y-6">
+    <div className="text-center space-y-6" data-cy="login-view">
       <CreditCard size={64} className="mx-auto animate-pulse" />
-      <h2 className="text-2xl font-bold tracking-widest uppercase">{message}</h2>
+      <h2 className="text-2xl font-bold tracking-widest uppercase" data-cy="login-message">{message}</h2>
       <div className="flex justify-center space-x-4">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className={`w-12 h-16 border-2 border-atm-green flex items-center justify-center text-4xl ${pin.length > i ? 'bg-atm-green text-atm-black' : ''}`}>
+          <div key={i} data-cy={`pin-digit-${i}`} className={`w-12 h-16 border-2 border-atm-green flex items-center justify-center text-4xl ${pin.length > i ? 'bg-atm-green text-atm-black' : ''}`}>
             {pin.length > i ? '*' : ''}
           </div>
         ))}
       </div>
       <p className="text-sm opacity-60">ENTER PIN USING KEYPAD BELOW</p>
       {pin.length === 4 && (
-        <button onClick={onLogin} className="mt-4 bg-atm-green text-atm-black px-8 py-2 font-bold hover:bg-white transition-colors">
+        <button onClick={onLogin} data-cy="login-button" className="mt-4 bg-atm-green text-atm-black px-8 py-2 font-bold hover:bg-white transition-colors">
           PROCESS PIN
         </button>
       )}
